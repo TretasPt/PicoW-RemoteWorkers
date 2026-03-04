@@ -1,5 +1,6 @@
 import asyncio
 from machine import Pin
+from logger import safe_print
 # import time
 
 # def run():
@@ -13,13 +14,13 @@ led = Pin("LED", Pin.OUT)
 
 async def task_one():
     while True:
-        print("Worker Task 1: Toggling LED")
+        safe_print("Worker Task 1: Toggling LED")
         led.toggle()
         await asyncio.sleep(5)
 
 async def task_two():
     while True:
-        print("Worker Task 2: Monitoring Sensors")
+        safe_print("Worker Task 2: Monitoring Sensors")
         await asyncio.sleep(7)
 
 def run():

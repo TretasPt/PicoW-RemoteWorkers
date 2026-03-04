@@ -1,5 +1,5 @@
 import asyncio
-
+from logger import safe_print
 # async def run():
 #     for i in range(5):
 #         print("services running...")
@@ -7,12 +7,12 @@ import asyncio
 
 async def web_server():
     while True:
-        print("Service: Web server pulse...")
+        safe_print("Service: Web server pulse...")
         await asyncio.sleep(4)
 
 async def api_handler():
     while True:
-        print("Service: API handler pulse...")
+        safe_print("Service: API handler pulse...")
         await asyncio.sleep(6)
 
 # async def run():
@@ -24,7 +24,7 @@ async def run():
     task1 = asyncio.create_task(api_handler())
     task2 = asyncio.create_task(web_server())
 
-    print("Service Manager: All sub-tasks started.")
+    safe_print("Service Manager: All sub-tasks started.")
 
     # 2. Keep the manager alive
     # Without a loop here, the 'run' function would finish and 
